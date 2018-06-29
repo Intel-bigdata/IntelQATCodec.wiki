@@ -34,7 +34,7 @@ Install QATzip by running:
 ```sudo yum install QATzip```  
   
 Configure huge page related setting by running:     
-```echo 1024 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages```  
+```echo 512 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages```  
   
 Restart QAT services by running the following commands on all hosts:  
 ```
