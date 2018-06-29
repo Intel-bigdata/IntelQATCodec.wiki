@@ -1,4 +1,4 @@
-Note that the installation guide does not favour any platforms. It is mostly based on CentOS 7.5 and CDH 5.14.2.
+Note that the installation guide does not favour any platforms. It is mostly based on IntelQATCodec 1.0.0, CentOS 7.5 and CDH 5.14.2.
 
 # Prerequisites
 ## Installing Cloudera Manager and CDH
