@@ -27,9 +27,6 @@ gpgcheck=0
 Clean Yum cache by running:   
 ```sudo yum clean all```  
   
-Install QAT driver by running:   
-```sudo yum install QAT```  
-  
 Install QATzip by running:   
 ```sudo yum install QATzip```  
   
