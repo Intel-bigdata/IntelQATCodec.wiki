@@ -6,10 +6,11 @@ To install Cloudera software, see [Cloudera Installation Guide](https://www.clou
 You can manage CDH installation using Cloudera Manager Parcels.
 
 ## Installing QAT Required Software
-If your operating system is minimum installed, install kernel-devel by running:  
-`sudo yum install kernel-devel `  
+Update to latest packages
+`sudo yum update`  
   
-Kernel-devel version must be the same with the version of your kernel.
+Kernel-devel version must be the same with the version of your kernel.  If the package update installed a new kernel, then the platform must be restarted.
+`sudo shutdown -r now`
   
 Install systemd-devel by running:  
 `sudo yum install systemd-devel`
@@ -31,7 +32,16 @@ Install QATzip by running:
 ```sudo yum install QATzip```  
   
 Configure huge page related setting by running:     
-```echo 512 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages```  
+```sudo cat /etc/sysctl.conf```  ensure the line vm.nr_hugepages=512 exists in the file
+```sysctl -p```
+```[root@localhost ~]# cat /proc/meminfo | grep -i huge
+AnonHugePages:      8192 kB
+HugePages_Total:     512
+HugePages_Free:      512
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+[root@localhost ~]#```
   
 Restart QAT services by running the following commands on all hosts:  
 ```
