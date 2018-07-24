@@ -33,15 +33,16 @@ Install QATzip by running:
   
 Configure huge page related setting by running:     
 ```sudo cat /etc/sysctl.conf```  ensure the line vm.nr_hugepages=512 exists in the file
-```sysctl -p```
-```[root@localhost ~]# cat /proc/meminfo | grep -i huge
+
+```sudo sysctl -p```
+
+```sudo cat /proc/meminfo | grep -i huge
 AnonHugePages:      8192 kB
 HugePages_Total:     512
 HugePages_Free:      512
 HugePages_Rsvd:        0
 HugePages_Surp:        0
-Hugepagesize:       2048 kB
-[root@localhost ~]#```
+Hugepagesize:       2048 kB```
   
 Restart QAT services by running the following commands on all hosts:  
 ```
