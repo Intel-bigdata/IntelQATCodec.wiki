@@ -21,7 +21,7 @@ Create a file named intel-qat.repo in /etc/yum.repos.d with the following conten
 ```
 [intel-qat]
 name=Intel QAT  
-baseurl=http://10.23.229.189/repo  
+baseurl=https://download.01.org/QAT/repo
 gpgcheck=0
 ```
 Clean Yum cache by running:   
