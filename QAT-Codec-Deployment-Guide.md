@@ -1,12 +1,12 @@
 Note that the installation guide does not favour any platforms. It is mostly based on IntelQATCodec 1.0.0, CentOS 7.5 and CDH 5.14.2.
 
-# Prerequisites
+# Prerequisites for Each Host
 ## Installing Cloudera Manager and CDH
 To install Cloudera software, see [Cloudera Installation Guide](https://www.cloudera.com/documentation/enterprise/latest/topics/installation.html). 
 You can manage CDH installation using Cloudera Manager Parcels.
 
 ## Installing QAT Required Software
-Update to latest packages
+It is recommended the platform be updated to the latest available packages
 `sudo yum update`  
   
 Kernel-devel version must be the same with the version of your kernel.  If the package update installed a new kernel, then the platform must be restarted.
@@ -26,27 +26,24 @@ baseurl=https://download.01.org/QAT/repo
 gpgcheck=0
 ```
 Clean Yum cache by running:   
-```sudo yum clean all```  
+`sudo yum clean all`  
   
 Install QATzip by running:   
-```sudo yum install QATzip```  
+`sudo yum install QATzip`
   
 Configure huge page related setting by running:     
-```sudo cat /etc/sysctl.conf```  ensure the line vm.nr_hugepages=512 exists in the file
+`sudo cat /etc/sysctl.conf`  ensure the line vm.nr_hugepages=512 exists in the file
 
-```sudo sysctl -p```
+`sudo sysctl -p`
 
-```sudo cat /proc/meminfo | grep -i huge
-AnonHugePages:      8192 kB
-HugePages_Total:     512
-HugePages_Free:      512
-HugePages_Rsvd:        0
-HugePages_Surp:        0
-Hugepagesize:       2048 kB```
-  
-Restart QAT services by running the following commands on all hosts:  
 ```
-sudo service qat_service shutdown
+sudo cat /proc/meminfo | grep -i hugepages_total
+
+HugePages_Total:     512
+```
+  
+Ensure QAT services by running the following commands on all hosts:  
+```
 sudo service qat_service start
 ```  
 Run the following command to check if the QATzip is setup correctly for compressing or decompressing files.  
