@@ -48,14 +48,14 @@ Run the following command to check if the QATzip is setup correctly for compress
 
 Extract the release `qatcodec-<version>.tar.gz` and find the QAT Codec artifacts in `qatcodec-<version>\qat-codec-<version>` directory. Follow any one of the procedure to install the QAT Codec in a manually setup Hadoop cluster.
 
-### 1. Copy the jar file and .so file in the appropriate location of Hadoop installation(for all nodes in cluster)
+### 1. Copy the jar file and .so file in the appropriate location of Hadoop installation (for all nodes in the cluster)
 	Step 1: Copy the hadoop_qat_codec*.jar file to $HADOOP_COMMON_HOME/share/hadoop/common
 	Step 2: Copy the libqatcodec.so file to $HADOOP_COMMON_HOME/lib/native
 	Step 3 (For Spark): Copy the spark_qat_codec*.jar to $SPARK_HOME/assembly/target/scala-2.11/jars
 	Step 4 (optional, required if use Hive): Create soft link for Parquet related jars (parquet-format-[CDH_Version][QAT codec version].jar and parquet-hadoop-bundle-[CDH_version][QAT codec version]) and Hive related jars (hive-exec-[CDH_Version][QAT codec version].jar, hive-shim-0.23-[CDH_version][QAT codec version].jar and hive-shims-common-[CDH_version][QAT codec version].jar) to CDH jars folder ([path/to/CDH/lib/hive/]).
 
 (Or)
-### 2. Configuring in mapred-site.xml & spark-defaults.conf (for all nodes in cluster)
+### 2. Configuring in mapred-site.xml & spark-defaults.conf (for all nodes in the cluster)
 	Step 1: Copy the hadoop_qat_codec*.jar and libqatcodec.so file to the same location in all the nodes in the cluster
 	Step 2: Add the location of hadoop_qat_codec*.jar to mapreduce.application.classpath in mapred-site.xml or yarn.application.classpath in yarn-site.xml.
 	Step 3: Add the location of libqatcodec.so file to mapreduce.admin.user.env in mapred-site.xml.
