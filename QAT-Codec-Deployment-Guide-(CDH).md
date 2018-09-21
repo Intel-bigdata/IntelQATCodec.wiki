@@ -73,12 +73,18 @@ sudo usermod -a -G qat yarn
 sudo usermod -a -G qat spark
 ```  
 If you want to use QAT Codec in Hive, use the following commands to enable it on all hosts.  
+CDH 5.14.2:
 ```
 cd /opt/cloudera/parcels/CDH/lib/hive/lib/
-ln -sf ../../../../QATCODEC-1.0.0/lib/hive/lib/hive-exec-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-exec-1.1.0-cdh5.14.2.jar 
-ln -sf ../../../../QATCODEC-1.0.0/lib/hive/lib/hive-shims-0.23-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-shims-0.23-1.1.0-cdh5.14.2.jar
-ln -sf ../../../../QATCODEC-1.0.0/lib/hive/lib/hive-shims-common-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-shims-common-1.1.0-cdh5.14.2.jar
+ln -sf ../../../../QATCODEC-1.0.0/lib/hive/lib/hive-exec-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-exec.jar 
+ln -sf ../../../../QATCODEC-1.0.0/lib/hive/lib/hive-shims-0.23-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-shims.jar
+ln -sf ../../../../QATCODEC-1.0.0/lib/hive/lib/hive-shims-common-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-shims-common.jar
 ```  
+CDH 6.0.0:
+```
+ln -sf ../../../../QATCODEC/lib/hive/lib/hive-exec-2.1.1-cdh6.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-exec.jar 
+ln -sf ../../../../QATCODEC/lib/hive/lib/hive-orc-2.1.1-cdh6.0.0.jar /opt/cloudera/parcels/CDH/lib/hive/lib/hive-orc.jar 
+```
 If Spark needs to read Hive tables which were compressed by QATCodec, update Spark’s classpath on all hosts by:  
 * Open the configuration file /etc/spark/conf/classpath.txt
 * Change /opt/cloudera/parcels/CDH-5.14.2-1.cdh5.14.2.p0.3/jars/hive-exec-1.1.0-cdh5.14.2.jar to /opt/cloudera/parcels/QATCODEC-1.0.0/lib/hive/lib/hive-exec-1.1.0-cdh5.14.2-qat-codec-1.0.0.jar
