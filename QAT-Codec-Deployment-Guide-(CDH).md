@@ -111,12 +111,12 @@ sudo chmod 666 /dev/usdm_drv
 ```
 [std_out]
 ADF_UIO_PROXY err: icp_adf_userProcessToStart: Error reading /dev/qat_dev_processes file
-``
+```
 Perform the commands below on all hosts:  
 ```
 sudo chmod 666 /dev/qat_dev_processes
 ```
-.
+
 
 # Known Issues
 ## UnsatisfiedLinkError
