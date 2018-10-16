@@ -116,3 +116,7 @@ Perform the commands below on all hosts:
 ```
 sudo chmod 666 /dev/qat_dev_processes
 ```
+
+# Known Issues
+## UnsatisfiedLinkError
+If you're using Spark in CDH6, you may encounter UnsatisfiedLinkError. The workaround is to create a symbolic link in /lib64 for /opt/cloudera/parcels/QATCODEC/lib/hadoop/lib/native/libqatcodec.so.
