@@ -116,6 +116,7 @@ Perform the commands below on all hosts:
 ```
 sudo chmod 666 /dev/qat_dev_processes
 ```
+.
 
 # Known Issues
 ## UnsatisfiedLinkError
