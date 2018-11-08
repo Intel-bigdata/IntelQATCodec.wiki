@@ -46,7 +46,7 @@ Run the following command to check if the QATzip is setup correctly for compress
 
 # Installing QAT Codec in a manually setup Hadoop cluster
 
-Extract the release `qatcodec-<version>.tar.gz` and find the QAT Codec artifacts in `qatcodec-<version>\qat-codec-<version>` directory. Follow any one of the below procedure to install the QAT Codec in a manually setup Hadoop cluster.
+Download QAT Codec release from [Releases](https://github.com/intel-hadoop/IntelQATCodec/releases), extract the release `qatcodec-<version>.tar.gz` and find the QAT Codec artifacts in `qatcodec-<version>\qat-codec-<version>` directory. Follow any one of the below procedure to install the QAT Codec in a manually setup Hadoop cluster.
 
 ### 1. Copy the jar file and .so file in the appropriate location of Hadoop installation (for all nodes in the cluster)
 	Step 1: Copy the hadoop_qat_codec*.jar file to $HADOOP_COMMON_HOME/share/hadoop/common
