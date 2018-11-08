@@ -50,16 +50,17 @@ Run the following command to check if the QATzip is setup correctly for compress
 ```qzip -k $your_input_file```  
 
 # Installing QAT Parcel
-1. In a web browser, enter http://server_host:7180, where server_host is the FQDN or IP address of the host where the Cloudera Manager Server is running.
-2. Log into Cloudera Manager Admin Console. The default credentials are: Username admin Password: admin.
-3. After you log in, access the Parcels page by clicking the parcel indicator in the top navigation bar.
-4. Click the Configuration button.
-5. In the Remote Parcel Repository URLs list, click the addition symbol to open an additional row. Then, enter the path to the QAT parcel repository.
-6. Click Save Changes button.
-7. If QAT parcel is added successfully, you can see QAT parcel in the parcel page. See [Cloudera Parcels Guide](https://www.cloudera.com/documentation/enterprise/latest/topics/cm_ig_parcels.html#cmug_topic_7_11_5) for more details.
-8. Click the Download button of the parcel named QATCODEC. The status changes to Downloading.
-9. Click the Distribute button for the parcel named QATCODEC. The status changes to Distributing. When the distribution completes, the button changes to Activate.
-10. Click the Activate button for the parcel named QATCODEC. A pop-up indicates the services must be restarted to use QATCODEC. Choose Restart, then click ok.
+1. Download QAT Codec release from [Releases](https://github.com/intel-hadoop/IntelQATCodec/releases) and extract `qatcodec-<version>-cdh<cdh-version>.tar.gz` for QAT Codec in Cloudera parcel format.
+2. In a web browser, enter `http://server_host:7180`, where server_host is the FQDN or IP address of the host where the Cloudera Manager Server is running.
+3. Log into Cloudera Manager Admin Console. The default credentials are: Username admin Password: admin.
+4. After you log in, access the Parcels page by clicking the parcel indicator in the top navigation bar.
+5. Click the Configuration button.
+6. In the Remote Parcel Repository URLs list, click the addition symbol to open an additional row. Then, enter the path to the QAT parcel repository.
+7. Click Save Changes button.
+8. If QAT parcel is added successfully, you can see QAT parcel in the parcel page. See [Cloudera Parcels Guide](https://www.cloudera.com/documentation/enterprise/latest/topics/cm_ig_parcels.html#cmug_topic_7_11_5) for more details.
+9. Click the Download button of the parcel named QATCODEC. The status changes to Downloading.
+10. Click the Distribute button for the parcel named QATCODEC. The status changes to Distributing. When the distribution completes, the button changes to Activate.
+11. Click the Activate button for the parcel named QATCODEC. A pop-up indicates the services must be restarted to use QATCODEC. Choose Restart, then click ok.
 
 # Configuring QAT Parcel
 Make sure the following users are in qat user group in operating system.  
