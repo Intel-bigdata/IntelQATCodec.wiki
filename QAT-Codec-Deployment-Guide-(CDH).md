@@ -117,7 +117,16 @@ Perform the commands below on all hosts:
 ```
 sudo chmod 666 /dev/qat_dev_processes
 ```
-
+## Error no hardware, switch to SW if permitted
+```
+[std_err]
+Error no hardware, switch to SW if permitted
+g_process.qz_init_status = QZ_NO_HW
+```
+Perform the commands below on all hosts:  
+```
+sudo chmod 777 /dev/qat_adf_ctl
+```
 
 # Known Issues
 ## UnsatisfiedLinkError
