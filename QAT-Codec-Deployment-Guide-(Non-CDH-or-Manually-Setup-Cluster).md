@@ -131,4 +131,5 @@ g_process.qz_init_status = QZ_NO_HW
 Perform the commands below on all hosts:  
 ```
 sudo chmod 777 /dev/qat_adf_ctl
+sudo chmod 777 /dev/hugepages
 ```
